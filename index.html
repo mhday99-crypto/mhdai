@@ -1,97 +1,249 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahdi <3</title>
+    <title>هدية لسلفراتي</title>
     <style>
         body {
-            background-color: #2c3143;
+            /* خلفية داكنة لإبراز اللون الذهبي */
+            background-color: #111;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            height: 100vh;
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
         }
 
-        .card {
-            background-color: #3e445b;
-            width: 340px;
-            padding: 50px 25px;
-            border-radius: 25px;
+        /* منطقة القلوب المتطايرة */
+        .hearts-area {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1; /* خلف كل شيء */
+        }
+        .heart-bubble {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: rise 5s linear infinite;
+            opacity: 0;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        @keyframes rise {
+            0% { bottom: -50px; transform: translateX(0) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { bottom: 110%; transform: translateX(-50px) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* تصميم الهدية */
+        .gift-container {
+            position: relative;
+            z-index: 20;
+            cursor: pointer;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: all 0.6s ease;
         }
-
-        .quote {
-            color: #ffffff;
+        .gift-box {
+            width: 150px;
+            height: 120px;
+            background: linear-gradient(135deg, #d4af37, #ffd700, #b8860b);
+            position: relative;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255,255,255,0.3);
+        }
+        /* الشريط العمودي للهدية */
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 100%;
+            background: linear-gradient(to right, #8b0000, #cc0000, #8b0000);
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+        }
+        /* غطاء الهدية */
+        .gift-lid {
+            width: 170px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            margin: 0 auto;
+            border-radius: 8px;
+            position: relative;
+            top: 5px;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        /* الشريط العمودي للغطاء */
+        .gift-lid::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 100%;
+            background: linear-gradient(to right, #8b0000, #cc0000, #8b0000);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .click-text {
+            color: #ffd700;
+            margin-top: 30px;
             font-size: 22px;
             font-weight: bold;
-            margin-bottom: 12px;
-            line-height: 1.6;
+            animation: pulse 1.5s infinite;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
         }
 
-        .subtitle {
-            color: #a0a8c0;
-            font-size: 16px;
-            margin-bottom: 40px;
-            line-height: 1.4;
+        /* إخفاء الهدية عند الفتح */
+        .gift-container.opened {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.5) translateY(100px);
         }
 
-        /* زر فتح القناة */
-        .btn-app {
-            display: block;
-            width: 100%;
-            padding: 16px 0;
-            border-radius: 12px;
-            text-decoration: none;
-            color: white;
+        /* رسالة المعايدة المنبثقة */
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10;
+            background: rgba(20, 20, 20, 0.85);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            width: 85%;
+            max-width: 450px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        /* إظهار الرسالة */
+        .card.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        h1 {
+            color: #ffd700;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        p {
+            color: #f8f8f8;
+            font-size: 19px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        .highlight {
+            color: #d4af37;
             font-weight: bold;
-            font-size: 18px;
-            background: linear-gradient(45deg, #4da089, #68bc9f);
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(83, 159, 138, 0.2);
         }
-
-        .btn-app:hover {
-            transform: translateY(-3px);
-            filter: brightness(1.1);
+        .gold-heart {
+            color: #ffd700;
+            font-size: 50px;
+            margin: 15px 0;
+            display: inline-block;
+            animation: heartbeat 2s infinite;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
         }
-
-        /* حقوق مهدي */
-        .footer-rights {
-            margin-top: 45px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            color: #7a8296;
-            font-size: 13px;
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            100% { transform: scale(1); }
         }
-
-        .dev-name {
-            color: #539f8a;
-            font-size: 17px;
-            display: block;
-            margin-top: 8px;
+        .signature {
+            margin-top: 30px;
+            font-size: 22px;
             font-weight: bold;
+            color: #d4af37;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="quote">وَقُل رَبِّ زِدْنِي عِلْمًا</div>
-    
-    <div class="subtitle">قناة تبليغات الانظمة الطبية الشعبة الثانية</div>
+    <div class="hearts-area"></div>
 
-    <a href="https://t.me/+u9c6l8yh7I5mMjVi" class="btn-app">متابعة وفتح القناة 🔥</a>
-
-    <div class="footer-rights">
-        جميع الحقوق محفوظة للمطور
-        <span class="dev-name">Mahdi <3</span>
+    <div class="gift-container" id="giftContainer" onclick="openGift()">
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+        <div class="click-text">اضغطي لفتح هديتك ✨</div>
     </div>
-</div>
+
+    <div class="card" id="messageCard">
+        <h1>إلى عزيزة عمري ✨</h1>
+        <div class="gold-heart">❤</div>
+        <p>كل عام وانتِ بخير <span class="highlight">سلفراتي الزعلانة</span>، كل عام وانتِ سندي حبيبتي الحلوه اتمنالج الصحة والعافية.</p>
+        <p>ابهري انتِ.. كلتها قبل وارجع اكولها: كل انسان اله من اسمه نصيب، صح انتِ فضة بس نصيبج كله من الذهب.</p>
+        <div class="signature">احبچ ❤️</div>
+    </div>
+
+    <script>
+        // دالة لإنشاء القلوب المتطايرة بألوان ذهبية وفضية ووردية
+        function createHeart() {
+            const heartsArea = document.querySelector('.hearts-area');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bubble');
+            
+            // تنويع أشكال القلوب
+            const shapes = ['❤', '✨', '🤍']; // أضفت قلب أبيض/فضي ليناسب اسمها
+            heart.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // ألوان ذهبية وفضية
+            const colors = ['#ffd700', '#d4af37', '#e0e0e0', '#ffffff'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            // حجم عشوائي
+            const size = Math.random() * 15 + 15;
+            heart.style.fontSize = size + 'px';
+
+            // مكان عشوائي على المحور الأفقي
+            heart.style.left = Math.random() * 100 + '%';
+
+            // مدة حركة عشوائية
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = duration + 's';
+
+            heartsArea.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // دالة فتح الهدية
+        function openGift() {
+            // إخفاء الهدية
+            document.getElementById('giftContainer').classList.add('opened');
+            
+            // إظهار الرسالة بعد تأخير بسيط
+            setTimeout(() => {
+                document.getElementById('messageCard').classList.add('show');
+            }, 500);
+            
+            // تسريع ظهور القلوب للاحتفال عند الفتح
+            setInterval(createHeart, 100);
+        }
+    </script>
 
 </body>
 </html>
